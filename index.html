@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+
+<!-- 📱 ADAPTAÇÃO PARA CELULAR -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para você 💜</title>
+
+<style>
+html, body {
+height: 100%;
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #e9d5ff, #d8b4fe);
+text-align: center;
+overflow-x: hidden;
+}
+
+/* 📱 AJUSTE MOBILE GERAL */
+body {
+padding: 20px;
+min-height: 100vh;
+}
+
+.tela {
+display: none;
+padding: 20px;
+}
+
+.ativa {
+display: block;
+}
+
+/* TEXTO PRINCIPAL */
+#texto {
+font-size: 26px;
+margin-bottom: 20px;
+line-height: 1.4;
+}
+
+/* BOTÕES */
+button {
+background: #a855f7;
+border: none;
+padding: 14px 22px;
+margin: 10px;
+font-size: 18px;
+border-radius: 12px;
+cursor: pointer;
+color: white;
+}
+
+/* FLORES */
+.flor {
+font-size: 42px;
+margin: 10px;
+cursor: pointer;
+display: inline-block;
+animation: flutuar 2s infinite ease-in-out;
+}
+
+@keyframes flutuar {
+0% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+100% { transform: translateY(0); }
+}
+
+/* BUQUÊ */
+.buque {
+font-size: 90px;
+animation: crescer 1s ease, pulsar 2s infinite ease-in-out;
+}
+
+@keyframes crescer {
+from { transform: scale(0.3); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulsar {
+0% { transform: scale(1); }
+50% { transform: scale(1.08); }
+100% { transform: scale(1); }
+}
+
+/* CARTA */
+.envelope {
+font-size: 55px;
+cursor: pointer;
+}
+
+.carta-container {
+display: none;
+margin-top: 20px;
+}
+
+.carta {
+background: #faf5ff;
+padding: 25px;
+border-radius: 15px;
+width: 90%;
+max-width: 420px;
+margin: auto;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+text-align: left;
+}
+
+/* CORAÇÕES */
+.coracao {
+position: fixed;
+bottom: -20px;
+font-size: 20px;
+animation: subir 4s linear forwards;
+}
+
+@keyframes subir {
+0% { transform: translateY(0); opacity: 1; }
+100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div id="tela1" class="tela ativa">
+<div id="texto"></div>
+<div id="conteudo"></div>
+</div>
+
+<!-- TELA 2 -->
+<div id="tela2" class="tela">
+<h2>e esse é seu buquê!!</h2>
+<div class="buque">💐</div>
+<p>e ele veio acompanhado de uma carta</p>
+<button onclick="irCarta()">ir para a carta</button>
+</div>
+
+<!-- TELA 3 -->
+<div id="tela3" class="tela">
+<div class="envelope" onclick="abrirCarta()">💌</div>
+<p>toque para abrir sua carta</p>
+
+<div class="carta-container" id="cartaBox">
+<div class="carta">
+<p>
+Eu sei que nem sempre os dias são fáceis… então mandei umas "flores" pra tentar deixar o seu mais leve.<br><br>
+Queria poder te dar um abraço bem apertado, te levar flores de verdade e seu chocolate favorito mas no momento são essas flores que vão me representar. Espero que você fique bem!! 🤍
+</p>
+</div>
+</div>
+</div>
+
+<script>
+
+// telas
+function mostrarTela(id){
+document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+document.getElementById(id).classList.add('ativa');
+}
+
+// digitação
+function digitar(texto, callback){
+let i = 0;
+document.getElementById("texto").innerHTML = "";
+let intervalo = setInterval(() => {
+document.getElementById("texto").innerHTML += texto.charAt(i);
+i++;
+if(i >= texto.length){
+clearInterval(intervalo);
+if(callback) callback();
+}
+}, 40);
+}
+
+// início
+digitar("Bom dia, Vivi! Chegou algo pra você!! 📦📦", () => {
+document.getElementById("conteudo").innerHTML =
+'<button onclick="abrirCaixa()">📦 abrir</button>';
+});
+
+// abrir caixa
+function abrirCaixa(){
+document.getElementById("conteudo").innerHTML = "";
+digitar("te trouxe flores de um jeito diferente e hoje elas vão cuidar de você. cada uma delas tem um papel…", mostrarFlores);
+}
+
+// flores
+let clicadas = [false,false,false,false,false];
+let total = 0;
+
+function mostrarFlores(){
+document.getElementById("conteudo").innerHTML = `
+<div>
+<span class="flor" onclick="clicarFlor(0,this)">🌷</span>
+<span class="flor" onclick="clicarFlor(1,this)">🌹</span>
+<span class="flor" onclick="clicarFlor(2,this)">🌼</span>
+<span class="flor" onclick="clicarFlor(3,this)">🌸</span>
+<span class="flor" onclick="clicarFlor(4,this)">🌺</span>
+</div>
+<div id="mensagemFlor"></div>
+<div id="botaoFinal"></div>
+`;
+}
+
+const mensagens = [
+"essa aqui é pra te lembrar que você é mais forte do que imagina 🌷",
+"essa é pra te dar um poquinho de carinho, mesmo de longe 🌹",
+"essa é pra tentar arrancar pelo menos um sorrisinho seu hoje 🌼",
+"essa é pra te lembrar o quanto você é especial 🌸",
+"e essa... é só pra te lembrar que você não está sozinha 🌺"
+];
+
+function clicarFlor(i, el){
+document.getElementById("mensagemFlor").innerText = mensagens[i];
+
+if(!clicadas[i]){
+clicadas[i] = true;
+total++;
+el.style.opacity = "0.5";
+
+if(total === 5){
+document.getElementById("botaoFinal").innerHTML =
+'<button onclick="irBuque()">montar meu buquê</button>';
+}
+}
+}
+
+// buquê
+function irBuque(){
+mostrarTela("tela2");
+}
+
+// carta
+function irCarta(){
+mostrarTela("tela3");
+}
+
+// carta abrir
+function abrirCarta(){
+document.getElementById("cartaBox").style.display = "block";
+criarCoracoes();
+}
+
+// corações
+function criarCoracoes(){
+setInterval(() => {
+const c = document.createElement("div");
+c.classList.add("coracao");
+c.innerHTML = "💜";
+c.style.left = Math.random()*100 + "vw";
+document.body.appendChild(c);
+
+setTimeout(()=> c.remove(), 4000);
+}, 300);
+}
+
+</script>
+
+</body>
+</html>
